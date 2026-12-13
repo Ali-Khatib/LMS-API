@@ -1,33 +1,25 @@
-# Day 2 – Migrations, Models, Factories and Seeders
+# Day 3 – Eloquent Relationships and Course Enrollment
 
 ## Implementation
 
-- Added trainer and learner roles to the users table.
-- Created course and lesson migrations with foreign key constraints.
-- Implemented Course and Lesson Eloquent models.
-- Extended UserFactory with trainer and learner states.
-- Created CourseFactory and LessonFactory with automatic foreign key assignments.
-- Implemented DatabaseSeeder to populate the database.
-
-## Generated Sample Data
-
-- 5 trainers.
-- 20 learners.
-- 25 courses.
-- 100 lessons.
+- Implemented relationships between trainers, courses and lessons.
+- Used hasMany() and belongsTo() for one-to-many relationships.
+- Created an enrollments pivot table with foreign key constraints.
+- Added a composite unique constraint to prevent duplicate enrollments.
+- Implemented many-to-many relationships between learners and courses.
+- Tested enrollment operations using Laravel Tinker.
 
 ## Concepts Covered
 
-- Database migrations and schemas.
-- Primary keys, foreign keys and constraints.
-- Eloquent ORM and models.
-- Mass assignment, Fillable, Hidden and casting.
-- Factories, Faker and factory states.
-- Database seeders.
-- Laravel Tinker.
+- Eloquent relationships.
+- One-to-many and many-to-many relationships.
+- Pivot tables and composite unique constraints.
+- hasMany(), belongsTo() and belongsToMany().
+- attach(), detach(), sync() and syncWithoutDetaching().
+- Relationship methods versus dynamic relationship properties.
 
 ## Commands
 
+- `php artisan make:migration create_enrollments_table`
 - `php artisan migrate`
-- `php artisan db:seed`
 - `php artisan tinker`
