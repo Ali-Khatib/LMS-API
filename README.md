@@ -1,25 +1,46 @@
-# Day 3 – Eloquent Relationships and Course Enrollment
+# Day 4 – REST APIs and CRUD Operations
 
 ## Implementation
 
-- Implemented relationships between trainers, courses and lessons.
-- Used hasMany() and belongsTo() for one-to-many relationships.
-- Created an enrollments pivot table with foreign key constraints.
-- Added a composite unique constraint to prevent duplicate enrollments.
-- Implemented many-to-many relationships between learners and courses.
-- Tested enrollment operations using Laravel Tinker.
+- Implemented CourseController with five CRUD methods.
+- Registered REST-style API routes.
+- Implemented course creation, retrieval, updating and deletion.
+- Used Eloquent methods to interact with the database.
+- Used Postman to test HTTP requests.
+- Implemented appropriate HTTP response status codes.
 
 ## Concepts Covered
 
-- Eloquent relationships.
-- One-to-many and many-to-many relationships.
-- Pivot tables and composite unique constraints.
-- hasMany(), belongsTo() and belongsToMany().
-- attach(), detach(), sync() and syncWithoutDetaching().
-- Relationship methods versus dynamic relationship properties.
+- REST API architecture.
+- CRUD operations.
+- HTTP methods: GET, POST, PUT, PATCH and DELETE.
+- HTTP request headers and body.
+- Dynamic route parameters.
+- Laravel Request class.
+- Eloquent methods: all(), findOrFail(), create(), update() and delete().
+- JSON responses and HTTP status codes.
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | /api/courses | Retrieve all courses |
+| GET | /api/courses/{id} | Retrieve a specific course |
+| POST | /api/courses | Create a course |
+| PUT | /api/courses/{id} | Update course attributes |
+| PATCH | /api/courses/{id} | Partially update a course |
+| DELETE | /api/courses/{id} | Delete a course |
+
+## HTTP Status Codes
+
+- 200 OK
+- 201 Created
+- 204 No Content
+- 404 Not Found
+- 500 Internal Server Error
 
 ## Commands
 
-- `php artisan make:migration create_enrollments_table`
-- `php artisan migrate`
-- `php artisan tinker`
+- php artisan make:controller CourseController --api
+- php artisan route:list --path=api
+- php artisan serve
