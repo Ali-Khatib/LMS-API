@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Course;
+use App\Http\Resources\CourseResource;
+
 
 class CourseController extends Controller
 {
@@ -14,7 +16,8 @@ class CourseController extends Controller
     {
         $courses=Course::all();
         
-        return response()->json($courses);
+        return new CourseResource($courses);
+         #return response()->json($courses);
     }
 
     /**
@@ -25,7 +28,11 @@ class CourseController extends Controller
         $course=Course::create($request->
         only(['trainer_id','title','description']));
 
-        return response()->json($course, 201);
+         return new CourseResource($course)
+         ->response()
+         ->setStatusCode(201);
+
+       #return response()->json($course, 201);
     }
 
     /**
@@ -33,8 +40,14 @@ class CourseController extends Controller
      */
     public function show(string $id)
     {
+
+          
+
         $course=Course::findOrfail($id);
-        return response()->json($course);
+
+        return new CourseResource($course);
+
+       #return response()->json($course);
     }
 
     /**
@@ -45,9 +58,11 @@ class CourseController extends Controller
         {
     $course = Course::findOrFail($id);
 
-    $course->update(
-        $request->only(['trainer_id', 'title', 'description'])
-    );
+         #$course->update(
+        #$request->only(['trainer_id', 'title', 'description'])
+        #)
+       return new CourseResource($course);
+    
 
     return response()->json($course, 200);
         }
