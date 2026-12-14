@@ -5,7 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Course;
 use App\Http\Resources\CourseResource;
-
+use App\Http\Requests\StoreCourseRequest;
+use App\Http\Requests\UpdateCourseRequest;
 
 class CourseController extends Controller
 {
@@ -15,18 +16,17 @@ class CourseController extends Controller
     public function index()
     {
         $courses=Course::all();
-        
-        return new CourseResource($courses);
-         #return response()->json($courses);
+            
+        return CourseResource::collection($courses);;
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreCourseRequest $request)
     {
-        $course=Course::create($request->
-        only(['trainer_id','title','description']));
+        #$course=Course::create($request->only(['trainer_id','title','description']));
+        $course=Course::create($request->validated());
 
          return new CourseResource($course)
          ->response()
@@ -53,18 +53,19 @@ class CourseController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(UpdateCourseRequest $request, string $id)
     {
         {
     $course = Course::findOrFail($id);
 
+    $course->update($request->validated());
          #$course->update(
         #$request->only(['trainer_id', 'title', 'description'])
         #)
-       return new CourseResource($course);
+    return new CourseResource($course);
     
 
-    return response()->json($course, 200);
+    #return response()->json($course, 200);
         }
     }
 
