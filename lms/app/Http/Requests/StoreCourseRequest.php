@@ -24,7 +24,7 @@ class StoreCourseRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'trainer_id'=>['required', 'integer', Rule::exists('users','id')->where('role','trainer')],
+            #'trainer_id'=>['required', 'integer', Rule::exists('users','id')->where('role','trainer')],
             'title'=>'required|string|max:255',
             'description'=>'required|string',
         ];

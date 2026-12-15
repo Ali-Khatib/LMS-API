@@ -23,7 +23,7 @@ class UpdateLessonRequest extends FormRequest
     public function rules(): array
     {
         return [
-            "course_id"=> 'sometimes|required|integer|exists:courses,id',
+            #"course_id"=> 'sometimes|required|integer|exists:courses,id',
             'title'=>'sometimes|required|string|max:255',
             'content'=>'sometimes|required|string',
         ];

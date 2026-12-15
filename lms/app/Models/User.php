@@ -44,5 +44,15 @@ class User extends Authenticatable
         ->withTimestamps();
     }
 
+    public function isTrainer(): bool
+    {
+    return $this->role === 'trainer';
+    }
+
+    public function isLearner(): bool
+    {
+    return $this->role === 'learner';
+    }
+
 
 }

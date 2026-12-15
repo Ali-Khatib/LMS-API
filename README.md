@@ -1,48 +1,39 @@
-# Day 6 – Authentication with Laravel Sanctum
+# Day 7 - Authorization, Policies and Middleware
 
 ## Implementation
 
-- Installed and configured Laravel Sanctum.
-- Created the personal_access_tokens database table.
-- Added the HasApiTokens trait to the User model.
-- Created RegisterRequest and LoginRequest for input validation.
-- Implemented registration and login in AuthController.
-- Implemented password verification and token generation.
-- Implemented the authenticated user endpoint.
-- Implemented logout through token revocation.
-- Protected course and lesson endpoints using authentication middleware.
-- Tested authentication endpoints using Postman.
+- Added isTrainer() and isLearner() methods to the User model.
+- Implemented CoursePolicy and LessonPolicy.
+- Integrated Gate authorization into CourseController and LessonController.
+- Restricted course creation to trainers.
+- Restricted course and lesson modifications to their owning trainers.
+- Implemented automatic course ownership assignment.
+- Prevented unauthorized ownership changes through Form Requests.
+- Tested authorization using two trainer accounts and one learner account in Postman.
 
 ## Concepts Covered
 
 - Authentication versus authorization.
-- Token-based authentication.
-- Password hashing and verification.
-- Laravel Sanctum.
-- Bearer tokens.
-- Authentication middleware.
-- Token generation and revocation.
-- Protected and public API routes.
-
-## API Endpoints
-
-- POST /api/register
-- POST /api/login
-- GET /api/user
-- POST /api/logout
+- Role-based access control.
+- Laravel Gates and Policies.
+- Resource ownership.
+- Automatic policy discovery.
+- Eloquent relationship-based creation.
+- Authorization exceptions.
+- Protection against ownership manipulation.
 
 ## HTTP Status Codes
 
 - 200 OK
 - 201 Created
+- 204 No Content
 - 401 Unauthorized
+- 403 Forbidden
+- 404 Not Found
 - 422 Unprocessable Content
 
 ## Commands
 
-- composer require laravel/sanctum
-- php artisan vendor:publish --provider="Laravel\Sanctum\SanctumServiceProvider"
-- php artisan migrate
-- php artisan make:controller AuthController
-- php artisan make:request RegisterRequest
-- php artisan make:request LoginRequest
+- php artisan make:policy CoursePolicy --model=Course
+- php artisan make:policy LessonPolicy --model=Lesson
+- php artisan tinker

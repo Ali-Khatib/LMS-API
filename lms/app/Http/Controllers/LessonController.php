@@ -7,6 +7,9 @@ use App\Models\Lesson;
 use App\Http\Resources\LessonResource;
 use App\Http\Requests\StoreLessonRequest;
 use App\Http\Requests\UpdateLessonRequest;
+use Illuminate\Support\Facades\Gate;
+use App\Models\Course;
+
 
 class LessonController extends Controller
 {
@@ -15,6 +18,7 @@ class LessonController extends Controller
      */
     public function index()
     {
+        Gate::authorize("viewAny", Lesson::class);
         $lessons=Lesson::all();
         return LessonResource::collection($lessons);
        #return response()->json($lessons);
@@ -27,7 +31,11 @@ class LessonController extends Controller
     {
         #$lesson=Lesson::create ($request->only(['course_id', 'title', 'content']) );
        #return response()->json($lesson,201);
-        $lesson=Lesson::create ($request->validated());
+        #$lesson=Lesson::create ($request->validated());
+        $course = Course::findOrFail($request->validated()['course_id']);
+
+        Gate::authorize('create', $course);
+        $lesson = $course->lessons()->create($request->validated());
        return new LessonResource($lesson)
        ->response()
        ->setStatusCode(201);
@@ -38,6 +46,7 @@ class LessonController extends Controller
      */
     public function show(string $id)
     {
+        Gate::authorize("view", Lesson::class);
         $lesson=Lesson::findOrNew($id);
         return new LessonResource($lesson);
         
@@ -49,6 +58,7 @@ class LessonController extends Controller
      */
     public function update(UpdateLessonRequest $request, string $id)
     {
+        Gate::authorize("update", Lesson::class);
 
         $lesson=Lesson::findOrFail($id);
         $lesson->update($request->validated());
@@ -65,6 +75,7 @@ class LessonController extends Controller
      */
     public function destroy(string $id)
     {
+        Gate::authorize("delete", Lesson::class);
         $lesson=Lesson::findOrFail($id);
 
         $lesson->delete();
