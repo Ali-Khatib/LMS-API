@@ -1,39 +1,47 @@
-# Day 7 - Authorization, Policies and Middleware
+# Day 8 - Enrollment, Progress Tracking and Database Optimization
 
 ## Implementation
 
-- Added isTrainer() and isLearner() methods to the User model.
-- Implemented CoursePolicy and LessonPolicy.
-- Integrated Gate authorization into CourseController and LessonController.
-- Restricted course creation to trainers.
-- Restricted course and lesson modifications to their owning trainers.
-- Implemented automatic course ownership assignment.
-- Prevented unauthorized ownership changes through Form Requests.
-- Tested authorization using two trainer accounts and one learner account in Postman.
+- Implemented course enrollment for learners.
+- Created the lesson_completions pivot table.
+- Implemented lesson completion relationships.
+- Restricted lesson completion to enrolled learners.
+- Implemented dynamic course progress calculation.
+- Added eager loading for course trainers.
+- Implemented pagination for courses and lessons.
+- Added course searching and filtering through query parameters.
+- Tested API functionality using Postman.
 
 ## Concepts Covered
 
-- Authentication versus authorization.
-- Role-based access control.
-- Laravel Gates and Policies.
-- Resource ownership.
-- Automatic policy discovery.
-- Eloquent relationship-based creation.
-- Authorization exceptions.
-- Protection against ownership manipulation.
+- Business logic.
+- Many-to-many relationships.
+- Pivot tables and composite unique constraints.
+- Idempotency.
+- Eager loading and lazy loading.
+- N+1 query problem.
+- Pagination.
+- Query Builder.
+- Searching and filtering.
+- Conditional database queries.
 
-## HTTP Status Codes
+## New API Endpoints
 
-- 200 OK
-- 201 Created
-- 204 No Content
-- 401 Unauthorized
-- 403 Forbidden
-- 404 Not Found
-- 422 Unprocessable Content
+- POST /api/courses/{id}/enroll
+- POST /api/lessons/{id}/complete
+- GET /api/courses/{id}/progress
+
+## Query Parameters
+
+- GET /api/courses?page=2
+- GET /api/courses?search=Python
+- GET /api/courses?trainer_id=3
+- GET /api/courses?search=Python&trainer_id=3&page=1
 
 ## Commands
 
-- php artisan make:policy CoursePolicy --model=Course
-- php artisan make:policy LessonPolicy --model=Lesson
-- php artisan tinker
+- php artisan make:controller EnrollmentController
+- php artisan make:migration create_lesson_completions_table
+- php artisan make:controller LessonCompletionController
+- php artisan make:controller ProgressController
+- php artisan migrate

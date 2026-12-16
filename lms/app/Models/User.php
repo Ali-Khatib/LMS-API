@@ -44,6 +44,14 @@ class User extends Authenticatable
         ->withTimestamps();
     }
 
+
+    public function completedLessons()
+    {
+
+        return $this->belongsToMany(Lesson::class,"lesson_completions")
+        ->withPivot('completed_at');
+    }
+
     public function isTrainer(): bool
     {
     return $this->role === 'trainer';
