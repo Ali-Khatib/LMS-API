@@ -34,7 +34,7 @@ class LessonController extends Controller
         #$lesson=Lesson::create ($request->validated());
         $course = Course::findOrFail($request->validated()['course_id']);
 
-        Gate::authorize('create', $course);
+       Gate::authorize('create', [Lesson::class, $course]);
         $lesson = $course->lessons()->create($request->validated());
        return new LessonResource($lesson)
        ->response()

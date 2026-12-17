@@ -19,7 +19,7 @@ class LessonCompletionController extends Controller
 
          abort_unless($isEnrolled, 403);
 
-         $user->enrolledCourses()->syncWithoutDetaching($lesson->id);
+         $user->completedLessons()->syncWithoutDetaching([$lesson->id]);
 
          return response()->json([
             'message'=>'Lesson Completed Successfully'],200);
