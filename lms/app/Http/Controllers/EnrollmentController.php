@@ -1,28 +1,34 @@
 <?php
 
 namespace App\Http\Controllers;
-use Illuminate\Http\Request;    
-use App\Models\Course;
 
+use App\Jobs\EnrollmentConfirmationJob;
+use App\Models\Course;
+use Illuminate\Http\Request;
 
 class EnrollmentController extends Controller
 {
-    public function enroll(string $id, Request $request){
+    public function enroll(string $id, Request $request)
+    {
 
-            $user=$request->user();
+        $user = $request->user();
 
-            abort_unless($user->isLearner(), 403);
+        abort_unless($user->isLearner(), 403);
 
-            $course = Course::findOrFail($id);
+        $course = Course::findOrFail($id);
 
-            $user->enrolledCourses()->syncWithoutDetaching([$course->id]);
+        $result = $user->enrolledCourses()->syncWithoutDetaching([$course->id]);
 
-            return response()->json([  
-                'message'=>'Successfully enrolled'],200);
+        if (! empty($result['attached'])) {
+            EnrollmentConfirmationJob::dispatch(
+                $user->email,
+                $user->name,
+                $course->title
+            );
+        }
 
-
-
+        return response()->json([
+            'message' => 'Successfully enrolled'], 200);
 
     }
-    
 }
