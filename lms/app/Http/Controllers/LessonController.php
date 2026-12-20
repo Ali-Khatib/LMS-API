@@ -19,7 +19,7 @@ class LessonController extends Controller
     public function index()
     {
         Gate::authorize("viewAny", Lesson::class);
-        $lessons=Lesson::all();
+        $lessons=Lesson::paginate(15);
         return LessonResource::collection($lessons);
        #return response()->json($lessons);
     }

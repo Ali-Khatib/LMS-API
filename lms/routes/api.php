@@ -5,6 +5,10 @@ use App\Http\Controllers\HealthController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\LessonController;  
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\EnrollmentController;
+use App\Http\Controllers\LessonCompletionController;
+use App\Http\Controllers\ProgressController;
+
 
 Route::get('/health', [HealthController::class,'index']);
 
@@ -24,6 +28,15 @@ Route::get('/user', [AuthController::class, 'user'])
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth:sanctum');
     
+Route::post('/courses/{id}/enroll', [EnrollmentController::class, 'enroll'])
+    ->middleware('auth:sanctum');
+
+Route::post('/lessons/{id}/complete', [LessonCompletionController::class, 'complete'])
+    ->middleware('auth:sanctum');
+
+Route::get('/courses/{id}/progress', [ProgressController::class, 'show'])
+    ->middleware('auth:sanctum');
+
     
 /*
 Route::get('/courses', [CourseController::class, 'index']);

@@ -12,7 +12,11 @@ class Lesson extends Model
 {
     use HasFactory;
 
-
+public function completedBy()
+{
+    return $this->belongsToMany(User::class, 'lesson_completions')
+        ->withPivot('completed_at');
+}
     public function trainer(): BelongsTo
     {
     return $this->belongsTo(Course::class, 'course_id');

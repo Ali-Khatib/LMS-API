@@ -14,10 +14,21 @@ class CourseController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
         Gate::authorize('viewAny', Course::class);
-        $courses=Course::all();
+        $query = Course::with('trainer');
+
+        if ($request->filled('search')){
+           $query->where('title','like','%'. $request->query('search') .'%');
+        
+        }
+
+        if ($request->filled('trainer_id')){
+            $query->where('trainer_id', $request->query('trainer_id'));
+        }
+
+        $courses = $query->orderBy('id')->paginate(15)->withQueryString();
             
         return CourseResource::collection($courses);;
     }
