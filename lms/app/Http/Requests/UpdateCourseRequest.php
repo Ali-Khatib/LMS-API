@@ -24,7 +24,7 @@ class UpdateCourseRequest extends FormRequest
     public function rules(): array
     {
         return [
-            "trainer_id"=> ['sometimes','required','integer', Rule::exists('users', 'id')->where('role', 'trainer')],
+            #"trainer_id"=> ['sometimes','required','integer', Rule::exists('users', 'id')->where('role', 'trainer')],
             'title'=>'sometimes|required|string|max:255',
             'description'=>'sometimes|required|string',
         ];

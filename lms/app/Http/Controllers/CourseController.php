@@ -7,6 +7,7 @@ use App\Models\Course;
 use App\Http\Resources\CourseResource;
 use App\Http\Requests\StoreCourseRequest;
 use App\Http\Requests\UpdateCourseRequest;
+use Illuminate\Support\Facades\Gate;
 
 class CourseController extends Controller
 {
@@ -15,6 +16,7 @@ class CourseController extends Controller
      */
     public function index()
     {
+        Gate::authorize('viewAny', Course::class);
         $courses=Course::all();
             
         return CourseResource::collection($courses);;
@@ -26,8 +28,10 @@ class CourseController extends Controller
     public function store(StoreCourseRequest $request)
     {
         #$course=Course::create($request->only(['trainer_id','title','description']));
-        $course=Course::create($request->validated());
+        #$course=Course::create($request->validated());
+        Gate::authorize('create', Course::class);
 
+        $course = $request->user()->courses()->create($request->validated());
          return new CourseResource($course)
          ->response()
          ->setStatusCode(201);
@@ -42,7 +46,7 @@ class CourseController extends Controller
     {
 
           
-
+        Gate::authorize('view', Course::class);
         $course=Course::findOrfail($id);
 
         return new CourseResource($course);
@@ -55,9 +59,9 @@ class CourseController extends Controller
      */
     public function update(UpdateCourseRequest $request, string $id)
     {
-        {
+        
     $course = Course::findOrFail($id);
-
+    Gate::authorize('update', $course);
     $course->update($request->validated());
          #$course->update(
         #$request->only(['trainer_id', 'title', 'description'])
@@ -66,7 +70,7 @@ class CourseController extends Controller
     
 
     #return response()->json($course, 200);
-        }
+        
     }
 
     /**
@@ -75,7 +79,7 @@ class CourseController extends Controller
     public function destroy(string $id)
     {
         $course = Course::findOrFail($id);
-
+    Gate::authorize('delete', $course);
     $course->delete();
 
     return response()->noContent();
