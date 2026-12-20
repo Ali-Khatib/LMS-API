@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Lesson;
 use App\Http\Resources\LessonResource;
+use App\Http\Requests\StoreLessonRequest;
+use App\Http\Requests\UpdateLessonRequest;
 
 class LessonController extends Controller
 {
@@ -21,13 +23,13 @@ class LessonController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreLessonRequest $request)
     {
-        $lesson=Lesson::create ($request->only(['course_id', 'title', 'content']) );
+        #$lesson=Lesson::create ($request->only(['course_id', 'title', 'content']) );
        #return response()->json($lesson,201);
-
+        $lesson=Lesson::create ($request->validated());
        return new LessonResource($lesson)
-       ->responss()
+       ->response()
        ->setStatusCode(201);
     }
 
@@ -45,12 +47,12 @@ class LessonController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(UpdateLessonRequest $request, string $id)
     {
 
         $lesson=Lesson::findOrFail($id);
-
-        $lesson->update($request->only(['course_id','title','content']) );
+        $lesson->update($request->validated());
+        #$lesson->update($request->only(['course_id','title','content']) );
 
         return new LessonResource($lesson);
        #return response()->json($lesson,200);
