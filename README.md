@@ -1,30 +1,48 @@
-# Day 5 – Input Validation and Form Requests
+# Day 6 – Authentication with Laravel Sanctum
 
 ## Implementation
 
-- Created StoreCourseRequest and UpdateCourseRequest.
-- Created StoreLessonRequest and UpdateLessonRequest.
-- Implemented validation for course and lesson creation and updates.
-- Implemented trainer role validation using Rule::exists().
-- Replaced only() with validated() in both controllers.
-- Tested valid and invalid requests using Postman.
-- Implemented automatic HTTP 422 validation error responses.
+- Installed and configured Laravel Sanctum.
+- Created the personal_access_tokens database table.
+- Added the HasApiTokens trait to the User model.
+- Created RegisterRequest and LoginRequest for input validation.
+- Implemented registration and login in AuthController.
+- Implemented password verification and token generation.
+- Implemented the authenticated user endpoint.
+- Implemented logout through token revocation.
+- Protected course and lesson endpoints using authentication middleware.
+- Tested authentication endpoints using Postman.
 
 ## Concepts Covered
 
-- Input validation.
-- Form Requests.
-- Validation versus authorization.
-- Required and optional fields.
-- String and array validation syntax.
-- Database existence validation.
-- Conditional validation using sometimes.
-- Automatic exception handling.
-- HTTP 422 Unprocessable Content.
+- Authentication versus authorization.
+- Token-based authentication.
+- Password hashing and verification.
+- Laravel Sanctum.
+- Bearer tokens.
+- Authentication middleware.
+- Token generation and revocation.
+- Protected and public API routes.
+
+## API Endpoints
+
+- POST /api/register
+- POST /api/login
+- GET /api/user
+- POST /api/logout
+
+## HTTP Status Codes
+
+- 200 OK
+- 201 Created
+- 401 Unauthorized
+- 422 Unprocessable Content
 
 ## Commands
 
-- php artisan make:request StoreCourseRequest
-- php artisan make:request UpdateCourseRequest
-- php artisan make:request StoreLessonRequest
-- php artisan make:request UpdateLessonRequest
+- composer require laravel/sanctum
+- php artisan vendor:publish --provider="Laravel\Sanctum\SanctumServiceProvider"
+- php artisan migrate
+- php artisan make:controller AuthController
+- php artisan make:request RegisterRequest
+- php artisan make:request LoginRequest
