@@ -31,4 +31,9 @@ class Course extends Model
         ->withTimestamps();
     }
 
+    public function lessons()
+{
+    return $this->hasMany(Lesson::class, 'course_id');
+}
+
 }

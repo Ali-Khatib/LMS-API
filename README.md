@@ -1,47 +1,52 @@
-# Day 8 - Enrollment, Progress Tracking and Database Optimization
+# Day 9 - Automated Feature Testing with Pest
 
 ## Implementation
 
-- Implemented course enrollment for learners.
-- Created the lesson_completions pivot table.
-- Implemented lesson completion relationships.
-- Restricted lesson completion to enrolled learners.
-- Implemented dynamic course progress calculation.
-- Added eager loading for course trainers.
-- Implemented pagination for courses and lessons.
-- Added course searching and filtering through query parameters.
-- Tested API functionality using Postman.
+- Installed and configured Pest with Laravel integration.
+- Configured an isolated SQLite in-memory testing database.
+- Implemented authentication and token revocation tests.
+- Tested course and lesson authorization and ownership restrictions.
+- Tested course enrollment and duplicate prevention.
+- Tested lesson completion and enrollment requirements.
+- Tested progress calculation and division-by-zero handling.
+- Tested course searching, filtering and pagination.
+- Verified trainer information in course API responses.
+- Identified and resolved backend bugs through automated testing.
+
+## Test Files
+
+- AuthTest.php
+- CourseTest.php
+- LessonTest.php
+- EnrollmentTest.php
+- LessonCompletionTest.php
+- ProgressTest.php
+- CourseQueryTest.php
 
 ## Concepts Covered
 
-- Business logic.
-- Many-to-many relationships.
-- Pivot tables and composite unique constraints.
-- Idempotency.
-- Eager loading and lazy loading.
-- N+1 query problem.
-- Pagination.
-- Query Builder.
-- Searching and filtering.
-- Conditional database queries.
+- Automated feature testing.
+- Arrange, Act, Assert testing pattern.
+- Test database isolation.
+- RefreshDatabase.
+- Model factories and test data generation.
+- Simulated HTTP requests.
+- Sanctum authentication in tests.
+- HTTP response assertions.
+- JSON structure and path assertions.
+- Database assertions.
+- Edge case testing.
+- Regression testing.
 
-## New API Endpoints
+## Bug Fixes
 
-- POST /api/courses/{id}/enroll
-- POST /api/lessons/{id}/complete
-- GET /api/courses/{id}/progress
-
-## Query Parameters
-
-- GET /api/courses?page=2
-- GET /api/courses?search=Python
-- GET /api/courses?trainer_id=3
-- GET /api/courses?search=Python&trainer_id=3&page=1
+- Corrected missing Eloquent relationships.
+- Fixed lesson authorization and course ownership restrictions.
+- Corrected lesson completion database operations.
 
 ## Commands
 
-- php artisan make:controller EnrollmentController
-- php artisan make:migration create_lesson_completions_table
-- php artisan make:controller LessonCompletionController
-- php artisan make:controller ProgressController
-- php artisan migrate
+- php artisan make:test AuthTest --pest
+- php vendor/bin/pest
+- php artisan test
+- php vendor/bin/pint --dirty
