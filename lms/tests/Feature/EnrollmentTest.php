@@ -73,3 +73,25 @@ it('prevents trainers from enrolling in courses', function () {
 
     $this->assertDatabaseCount('enrollments', 0);
 });
+
+it('returns only courses the learner is enrolled in', function () {
+    $learner = User::factory()->learner()->create();
+
+    $courses = Course::factory()->count(2)->create();
+
+    $otherCourse = Course::factory()->create();
+
+    $learner->enrolledCourses()->attach($courses->modelKeys());
+
+    Sanctum::actingAs($learner);
+
+    $response = $this->getJson('/api/my-courses');
+
+    $response->assertStatus(200);
+
+    $response->assertJsonCount(2, 'data');
+
+    $returnedIds = collect($response->json('data'))->pluck('id')->all();
+
+    $this->assertEqualsCanonicalizing($courses->modelKeys(), $returnedIds);
+});

@@ -3,6 +3,7 @@
 use App\Models\User;
 use App\Models\Course;
 use Laravel\Sanctum\Sanctum;
+use App\Models\Lesson;
 
 
 
@@ -73,3 +74,72 @@ it('prevents trainers from updating other trainers courses', function () {
         'title' => $course->title,
     ]);
 });
+
+it('allows users to retrieve a specific course', function () {
+    $learner = User::factory()->learner()->create();
+
+    $course = Course::factory()->create();
+
+    Sanctum::actingAs($learner);
+
+    $response = $this->getJson("/api/courses/{$course->id}");
+
+    $response->assertStatus(200);
+
+    $response->assertJsonPath('data.id', $course->id);
+    $response->assertJsonPath('data.title', $course->title);
+});
+
+it('returns 404 when a course does not exist', function () {
+    $learner = User::factory()->learner()->create();
+
+    Sanctum::actingAs($learner);
+
+    $response = $this->getJson('/api/courses/999999');
+
+    $response->assertStatus(404);
+});
+
+
+it('allows trainers to delete their own courses', function () {
+    $trainer = User::factory()->trainer()->create();
+
+    $course = Course::factory()->create([
+        'trainer_id' => $trainer->id,
+    ]);
+
+    Sanctum::actingAs($trainer);
+
+    $response = $this->deleteJson("/api/courses/{$course->id}");
+
+    $response->assertStatus(204);
+
+    $this->assertDatabaseMissing('courses', [
+        'id' => $course->id,
+    ]);
+});
+
+it('returns only lessons belonging to the requested course', function () {
+    $learner = User::factory()->learner()->create();
+
+    $course = Course::factory()->create();
+
+    Lesson::factory()->count(3)->create([
+        'course_id' => $course->id,
+    ]);
+
+    $otherLesson = Lesson::factory()->create();
+
+    Sanctum::actingAs($learner);
+
+    $response = $this->getJson("/api/courses/{$course->id}/lessons");
+
+    $response->assertStatus(200);
+    $response->assertJsonCount(3, 'data');
+
+    $response->assertJsonMissing([
+        'id' => $otherLesson->id,
+        'title' => $otherLesson->title,
+    ]);
+});
+

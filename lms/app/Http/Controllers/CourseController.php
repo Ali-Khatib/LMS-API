@@ -8,6 +8,7 @@ use App\Http\Resources\CourseResource;
 use App\Http\Requests\StoreCourseRequest;
 use App\Http\Requests\UpdateCourseRequest;
 use Illuminate\Support\Facades\Gate;
+use App\Http\Resources\LessonResource;
 
 class CourseController extends Controller
 {
@@ -56,9 +57,9 @@ class CourseController extends Controller
     public function show(string $id)
     {
 
-          
-        Gate::authorize('view', Course::class);
         $course=Course::findOrfail($id);
+        Gate::authorize('view', $course);
+        
 
         return new CourseResource($course);
 
@@ -95,4 +96,20 @@ class CourseController extends Controller
 
     return response()->noContent();
     }
+    public function lessons(string $id)
+    {
+    $course = Course::findOrFail($id);
+
+    Gate::authorize('view', $course);
+
+    $lessons = $course->lessons()->get();
+
+    return LessonResource::collection($lessons);
+    }
+
+
+
 }
+
+
+

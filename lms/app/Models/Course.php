@@ -20,10 +20,6 @@ class Course extends Model
     {
     return $this->belongsTo(User::class, 'trainer_id');
     }
-    public function courses(): HasMany
-    {
-    return $this->hasMany(Lesson::class, 'course_id');
-    }
 
     public function learners(): BelongsToMany
     {
@@ -31,7 +27,7 @@ class Course extends Model
         ->withTimestamps();
     }
 
-    public function lessons()
+    public function lessons(): HasMany
 {
     return $this->hasMany(Lesson::class, 'course_id');
 }

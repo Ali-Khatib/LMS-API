@@ -17,7 +17,7 @@ public function completedBy()
     return $this->belongsToMany(User::class, 'lesson_completions')
         ->withPivot('completed_at');
 }
-    public function trainer(): BelongsTo
+    public function course(): BelongsTo
     {
     return $this->belongsTo(Course::class, 'course_id');
     }

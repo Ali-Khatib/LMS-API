@@ -46,8 +46,11 @@ class LessonController extends Controller
      */
     public function show(string $id)
     {
-        Gate::authorize("view", Lesson::class);
-        $lesson=Lesson::findOrNew($id);
+
+        $lesson=Lesson::findOrFail($id);
+
+        Gate::authorize("view", $lesson);
+       
         return new LessonResource($lesson);
         
        #return response()->json($lesson);
@@ -58,9 +61,11 @@ class LessonController extends Controller
      */
     public function update(UpdateLessonRequest $request, string $id)
     {
-        Gate::authorize("update", Lesson::class);
-
+        
         $lesson=Lesson::findOrFail($id);
+
+        Gate::authorize("update",$lesson);
+
         $lesson->update($request->validated());
         #$lesson->update($request->only(['course_id','title','content']) );
 
@@ -75,9 +80,12 @@ class LessonController extends Controller
      */
     public function destroy(string $id)
     {
-        Gate::authorize("delete", Lesson::class);
+
         $lesson=Lesson::findOrFail($id);
+        Gate::authorize("delete", $lesson);
+        
 
         $lesson->delete();
+        return response()->noContent();
     }
 }
