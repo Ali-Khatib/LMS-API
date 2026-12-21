@@ -12,12 +12,13 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 class CourseFactory extends Factory
 {
     protected $model = Course::class;
+
     public function definition(): array
     {
         return [
-            'trainer_id'=>User::factory()->trainer(),
-            'title'=>fake()->sentence(4),
-            'description'=>fake()->paragraph(),
+            'trainer_id' => User::factory()->trainer(),
+            'title' => fake()->sentence(4),
+            'description' => fake()->paragraph(),
         ];
     }
 }

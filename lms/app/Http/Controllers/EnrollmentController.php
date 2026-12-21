@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\CourseResource;
 use App\Jobs\EnrollmentConfirmationJob;
 use App\Models\Course;
 use Illuminate\Http\Request;
@@ -12,8 +13,6 @@ class EnrollmentController extends Controller
     {
 
         $user = $request->user();
-
-        abort_unless($user->isLearner(), 403);
 
         $course = Course::findOrFail($id);
 
@@ -28,7 +27,15 @@ class EnrollmentController extends Controller
         }
 
         return response()->json([
-            'message' => 'Successfully enrolled'], 200);
+            'message' => 'Enrollment successful', ], ! empty($result['attached']) ? 201 : 200);
+    }
 
+    public function myCourses(Request $request)
+    {
+        $user = $request->user();
+
+        $courses = $user->enrolledCourses()->with('trainer')->get();
+
+        return CourseResource::collection($courses);
     }
 }

@@ -23,9 +23,9 @@ class StoreLessonRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'course_id'=>'required|integer|exists:courses,id',
-            'title'=>'required|string|max:255',
-            'content'=>'required|string',
+            'course_id' => 'required|integer|exists:courses,id',
+            'title' => 'required|string|max:255',
+            'content' => 'required|string',
         ];
     }
 }

@@ -26,7 +26,7 @@ class UserFactory extends Factory
     {
         return [
             'name' => fake()->name(),
-            'role'=>'learner',
+            'role' => 'learner',
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
@@ -44,15 +44,17 @@ class UserFactory extends Factory
         ]);
     }
 
-    public function trainer(): static{
-    return $this->state(fn (array $attributes) => [
-        'role' => 'trainer',
-    ]);
+    public function trainer(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role' => 'trainer',
+        ]);
     }
 
-    public function learner(): static{
+    public function learner(): static
+    {
         return $this->state(fn (array $attributes) => [
-            'role'=> 'learner',
+            'role' => 'learner',
         ]);
     }
 }

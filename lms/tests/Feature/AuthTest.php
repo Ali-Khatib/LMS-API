@@ -23,7 +23,6 @@ it('allows a user to register successfully', function () {
     ]);
 });
 
-
 it('prevents registration with an existing email', function () {
     User::factory()->create([
         'email' => 'learner@example.com',
@@ -121,6 +120,33 @@ it('revokes the authentication token on logout', function () {
         ->assertStatus(401);
 });
 
+it('allows users to register as trainers', function () {
+    $response = $this->postJson('/api/register', [
+        'name' => 'Test Trainer',
+        'email' => 'trainer@example.com',
+        'password' => 'password123',
+        'password_confirmation' => 'password123',
+        'role' => 'trainer',
+    ]);
 
+    $response->assertStatus(201);
 
+    $this->assertDatabaseHas('users', [
+        'email' => 'trainer@example.com',
+        'role' => 'trainer',
+    ]);
+});
 
+it('rejects registration with an invalid role', function () {
+    $response = $this->postJson('/api/register', [
+        'name' => 'Test User',
+        'email' => 'user@example.com',
+        'password' => 'password123',
+        'password_confirmation' => 'password123',
+        'role' => 'admin',
+    ]);
+
+    $response->assertStatus(422);
+
+    $response->assertJsonValidationErrors(['role']);
+});

@@ -15,8 +15,7 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained('users');
             $table->foreignId('course_id')->constrained('courses');
 
-
-            $table->unique(['user_id','course_id']);
+            $table->unique(['user_id', 'course_id']);
 
             $table->timestamps();
         });

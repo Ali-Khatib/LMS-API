@@ -11,8 +11,6 @@ class ProgressController extends Controller
     {
         $user = $request->user();
 
-        abort_unless($user->isLearner(), 403);
-
         $course = Course::findOrFail($id);
 
         $isEnrolled = $user->enrolledCourses()
@@ -31,14 +29,12 @@ class ProgressController extends Controller
             ? round(($completedLessons / $totalLessons) * 100, 2)
             : 0;
 
-         return response()->json([
+        return response()->json([
             'course_id' => $course->id,
             'total_lessons' => $totalLessons,
             'completed_lessons' => $completedLessons,
             'progress' => $progress,
         ]);
-
- 
 
     }
 }

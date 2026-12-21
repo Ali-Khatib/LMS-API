@@ -4,7 +4,6 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 class UpdateCourseRequest extends FormRequest
 {
@@ -24,9 +23,8 @@ class UpdateCourseRequest extends FormRequest
     public function rules(): array
     {
         return [
-            #"trainer_id"=> ['sometimes','required','integer', Rule::exists('users', 'id')->where('role', 'trainer')],
-            'title'=>'sometimes|required|string|max:255',
-            'description'=>'sometimes|required|string',
+            'title' => 'sometimes|required|string|max:255',
+            'description' => 'sometimes|required|string',
         ];
     }
 }
