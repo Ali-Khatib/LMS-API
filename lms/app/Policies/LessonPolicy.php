@@ -5,7 +5,6 @@ namespace App\Policies;
 use App\Models\Course;
 use App\Models\Lesson;
 use App\Models\User;
-use Illuminate\Auth\Access\Response;
 
 class LessonPolicy
 {
@@ -38,7 +37,7 @@ class LessonPolicy
      */
     public function update(User $user, Lesson $lesson): bool
     {
-        return $user->isTrainer() && $user->id ===$lesson->course->trainer_id;
+        return $user->isTrainer() && $user->id === $lesson->course->trainer_id;
     }
 
     /**
@@ -46,7 +45,7 @@ class LessonPolicy
      */
     public function delete(User $user, Lesson $lesson): bool
     {
-        return $user->isTrainer() && $user->id ===$lesson->course->trainer_id;
+        return $user->isTrainer() && $user->id === $lesson->course->trainer_id;
     }
 
     /**

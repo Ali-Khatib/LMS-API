@@ -1,9 +1,8 @@
 <?php
 
-use App\Models\User;
 use App\Models\Course;
+use App\Models\User;
 use Laravel\Sanctum\Sanctum;
-
 
 it('allows users to search for courses by title', function () {
     $trainer = User::factory()->create([

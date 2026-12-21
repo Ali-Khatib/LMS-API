@@ -1,11 +1,9 @@
 <?php
 
-use App\Models\User;
 use App\Models\Course;
-use Laravel\Sanctum\Sanctum;
 use App\Models\Lesson;
-
-
+use App\Models\User;
+use Laravel\Sanctum\Sanctum;
 
 it('allows trainers to create courses', function () {
     $trainer = User::factory()->create([
@@ -25,7 +23,6 @@ it('allows trainers to create courses', function () {
         'title' => 'Python Fundamentals',
         'trainer_id' => $trainer->id,
     ]);
-
 
 });
 
@@ -100,7 +97,6 @@ it('returns 404 when a course does not exist', function () {
     $response->assertStatus(404);
 });
 
-
 it('allows trainers to delete their own courses', function () {
     $trainer = User::factory()->trainer()->create();
 
@@ -143,3 +139,20 @@ it('returns only lessons belonging to the requested course', function () {
     ]);
 });
 
+it('includes lessons when retrieving a specific course', function () {
+    $learner = User::factory()->learner()->create();
+
+    $course = Course::factory()->create();
+
+    Lesson::factory()->count(4)->create([
+        'course_id' => $course->id,
+    ]);
+
+    Sanctum::actingAs($learner);
+
+    $response = $this->getJson("/api/courses/{$course->id}");
+
+    $response->assertStatus(200);
+
+    $response->assertJsonCount(4, 'data.lessons');
+});

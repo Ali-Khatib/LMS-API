@@ -2,7 +2,6 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Validation\Rule;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -24,10 +23,9 @@ class StoreCourseRequest extends FormRequest
     public function rules(): array
     {
         return [
-            #'trainer_id'=>['required', 'integer', Rule::exists('users','id')->where('role','trainer')],
-            'title'=>'required|string|max:255',
-            'description'=>'required|string',
+            'title' => 'required|string|max:255',
+            'description' => 'required|string',
         ];
-        
+
     }
 }

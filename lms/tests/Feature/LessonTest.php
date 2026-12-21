@@ -1,8 +1,8 @@
 <?php
 
-use App\Models\User;
 use App\Models\Course;
 use App\Models\Lesson;
+use App\Models\User;
 use Laravel\Sanctum\Sanctum;
 
 it('allows trainers to create lessons in their own courses', function () {
@@ -155,8 +155,6 @@ it('prevents trainers from updating other trainers lessons', function () {
     ]);
 });
 
-
-
 it('allows trainers to delete their own lessons', function () {
     $trainer = User::factory()->trainer()->create();
 
@@ -178,7 +176,6 @@ it('allows trainers to delete their own lessons', function () {
         'id' => $lesson->id,
     ]);
 });
-
 
 it('prevents trainers from deleting other trainers lessons', function () {
     $owner = User::factory()->trainer()->create();

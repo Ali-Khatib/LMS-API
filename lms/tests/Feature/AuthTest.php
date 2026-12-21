@@ -23,7 +23,6 @@ it('allows a user to register successfully', function () {
     ]);
 });
 
-
 it('prevents registration with an existing email', function () {
     User::factory()->create([
         'email' => 'learner@example.com',
@@ -120,8 +119,6 @@ it('revokes the authentication token on logout', function () {
         ->getJson('/api/user')
         ->assertStatus(401);
 });
-
-
 
 it('allows users to register as trainers', function () {
     $response = $this->postJson('/api/register', [

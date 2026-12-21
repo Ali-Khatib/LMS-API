@@ -11,12 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-         Schema::create('courses', function (Blueprint $table) {
-        $table->id();
-        $table->foreignId('trainer_id')->constrained('users');
-        $table->string('title');
-        $table->text('description');
-        $table->timestamps();
+        Schema::create('courses', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('trainer_id')->constrained('users');
+            $table->string('title');
+            $table->text('description');
+            $table->timestamps();
         });
     }
 

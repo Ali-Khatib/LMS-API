@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Models\Course;
-use App\Http\Resources\CourseResource;
 use App\Http\Requests\StoreCourseRequest;
 use App\Http\Requests\UpdateCourseRequest;
-use Illuminate\Support\Facades\Gate;
+use App\Http\Resources\CourseResource;
 use App\Http\Resources\LessonResource;
+use App\Models\Course;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class CourseController extends Controller
 {
@@ -20,18 +20,18 @@ class CourseController extends Controller
         Gate::authorize('viewAny', Course::class);
         $query = Course::with('trainer');
 
-        if ($request->filled('search')){
-           $query->where('title','like','%'. $request->query('search') .'%');
-        
+        if ($request->filled('search')) {
+            $query->where('title', 'like', '%'.$request->query('search').'%');
+
         }
 
-        if ($request->filled('trainer_id')){
+        if ($request->filled('trainer_id')) {
             $query->where('trainer_id', $request->query('trainer_id'));
         }
 
         $courses = $query->orderBy('id')->paginate(15)->withQueryString();
-            
-        return CourseResource::collection($courses);;
+
+        return CourseResource::collection($courses);
     }
 
     /**
@@ -39,16 +39,14 @@ class CourseController extends Controller
      */
     public function store(StoreCourseRequest $request)
     {
-        #$course=Course::create($request->only(['trainer_id','title','description']));
-        #$course=Course::create($request->validated());
         Gate::authorize('create', Course::class);
 
         $course = $request->user()->courses()->create($request->validated());
-         return new CourseResource($course)
-         ->response()
-         ->setStatusCode(201);
 
-       #return response()->json($course, 201);
+        return new CourseResource($course)
+            ->response()
+            ->setStatusCode(201);
+
     }
 
     /**
@@ -57,13 +55,11 @@ class CourseController extends Controller
     public function show(string $id)
     {
 
-        $course=Course::findOrfail($id);
+        $course = Course::with(['trainer', 'lessons'])->findOrFail($id);
         Gate::authorize('view', $course);
-        
 
         return new CourseResource($course);
 
-       #return response()->json($course);
     }
 
     /**
@@ -71,18 +67,13 @@ class CourseController extends Controller
      */
     public function update(UpdateCourseRequest $request, string $id)
     {
-        
-    $course = Course::findOrFail($id);
-    Gate::authorize('update', $course);
-    $course->update($request->validated());
-         #$course->update(
-        #$request->only(['trainer_id', 'title', 'description'])
-        #)
-    return new CourseResource($course);
-    
 
-    #return response()->json($course, 200);
-        
+        $course = Course::findOrFail($id);
+        Gate::authorize('update', $course);
+        $course->update($request->validated());
+
+        return new CourseResource($course);
+
     }
 
     /**
@@ -91,25 +82,20 @@ class CourseController extends Controller
     public function destroy(string $id)
     {
         $course = Course::findOrFail($id);
-    Gate::authorize('delete', $course);
-    $course->delete();
+        Gate::authorize('delete', $course);
+        $course->delete();
 
-    return response()->noContent();
+        return response()->noContent();
     }
+
     public function lessons(string $id)
     {
-    $course = Course::findOrFail($id);
+        $course = Course::findOrFail($id);
 
-    Gate::authorize('view', $course);
+        Gate::authorize('view', $course);
 
-    $lessons = $course->lessons()->get();
+        $lessons = $course->lessons()->get();
 
-    return LessonResource::collection($lessons);
+        return LessonResource::collection($lessons);
     }
-
-
-
 }
-
-
-

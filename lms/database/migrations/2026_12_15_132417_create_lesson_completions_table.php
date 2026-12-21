@@ -14,10 +14,10 @@ return new class extends Migration
         Schema::create('lesson_completions', function (Blueprint $table) {
             $table->id();
 
-            $table->foreignId("user_id")->constrained()->cascadeOnDelete();
-            $table->foreignId("lesson_id")->constrained()->cascadeOnDelete();
-            $table->timestamp("completed_at")->useCurrent();
-            $table->unique(["user_id","lesson_id"]);
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('lesson_id')->constrained()->cascadeOnDelete();
+            $table->timestamp('completed_at')->useCurrent();
+            $table->unique(['user_id', 'lesson_id']);
         });
     }
 

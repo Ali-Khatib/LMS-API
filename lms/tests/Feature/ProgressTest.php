@@ -1,10 +1,9 @@
 <?php
 
-use App\Models\User;
 use App\Models\Course;
 use App\Models\Lesson;
+use App\Models\User;
 use Laravel\Sanctum\Sanctum;
-
 
 it('calculates course progress correctly', function () {
     $learner = User::factory()->create([
@@ -44,7 +43,6 @@ it('calculates course progress correctly', function () {
     ]);
 });
 
-
 it('prevents unenrolled learners from retrieving progress', function () {
     $learner = User::factory()->create([
         'role' => 'learner',
@@ -64,8 +62,6 @@ it('prevents unenrolled learners from retrieving progress', function () {
 
     $response->assertStatus(403);
 });
-
-
 
 it('returns zero progress for courses without lessons', function () {
     $learner = User::factory()->create([

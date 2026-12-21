@@ -14,13 +14,11 @@ class LessonResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-         return[
-            'id'=> $this->id,
-            'course_id'=> $this->course_id,
-            'title'=> $this->title,
-            'content'=> $this->content,
+        return [
+            'id' => $this->id,
+            'course_id' => $this->course_id,
+            'title' => $this->title,
+            'content' => $this->content,
         ];
+    }
 }
-
-}
-

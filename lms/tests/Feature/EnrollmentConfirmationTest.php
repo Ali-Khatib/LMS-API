@@ -29,7 +29,7 @@ it('dispatches a confirmation job after enrollment', function () {
         "/api/courses/{$course->id}/enroll"
     );
 
-    $response->assertStatus(200);
+    $response->assertStatus(201);
 
     Queue::assertPushed(EnrollmentConfirmationJob::class);
 });
@@ -52,7 +52,7 @@ it('does not dispatch duplicate enrollment confirmation jobs', function () {
     Sanctum::actingAs($learner);
 
     $this->postJson("/api/courses/{$course->id}/enroll")
-        ->assertStatus(200);
+        ->assertStatus(201);
 
     $this->postJson("/api/courses/{$course->id}/enroll")
         ->assertStatus(200);

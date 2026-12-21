@@ -1,27 +1,27 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Models\Lesson;
-
-
 use Illuminate\Http\Request;
 
 class LessonCompletionController extends Controller
 {
-    public function complete(Request $request, String $id){
-         $user=$request->user();
-         abort_unless($user->isLearner(),403);
-         $lesson= Lesson::findOrFail($id);
+    public function complete(Request $request, string $id)
+    {
+        $user = $request->user();
 
-         $isEnrolled=$user->enrolledCourses()
-         ->where("course_id", $lesson->course_id)
-         ->exists();
+        $lesson = Lesson::findOrFail($id);
 
-         abort_unless($isEnrolled, 403);
+        $isEnrolled = $user->enrolledCourses()
+            ->where('course_id', $lesson->course_id)
+            ->exists();
 
-         $user->completedLessons()->syncWithoutDetaching([$lesson->id]);
+        abort_unless($isEnrolled, 403);
 
-         return response()->json([
-            'message'=>'Lesson Completed Successfully'],200);
+        $user->completedLessons()->syncWithoutDetaching([$lesson->id]);
+
+        return response()->json([
+            'message' => 'Lesson Completed Successfully'], 200);
     }
 }

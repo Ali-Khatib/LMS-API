@@ -1,8 +1,8 @@
 <?php
 
-use App\Models\User;
 use App\Models\Course;
 use App\Models\Lesson;
+use App\Models\User;
 use Laravel\Sanctum\Sanctum;
 
 it('allows enrolled learners to complete lessons', function () {
