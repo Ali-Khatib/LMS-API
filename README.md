@@ -1,148 +1,204 @@
-# LMS API
+# Learning Management System API
 
-A RESTful Learning Management System API built with Laravel. Trainers can create and manage courses and lessons, while learners can enroll in courses, complete lessons and track their learning progress.
+A RESTful Learning Management System backend built with Laravel. The API supports course and lesson management, authentication, role-based authorization, enrollment, learning progress and asynchronous email notifications.
 
-## Technologies
+## Technology Stack
 
-- PHP and Laravel
-- SQLite and Eloquent ORM
+- PHP 8.5
+- Laravel
+- PostgreSQL 17
+- Eloquent ORM
 - Laravel Sanctum
-- Laravel Queues and Mail
+- Docker and Docker Compose
+- Mailpit
+- Swagger / OpenAPI
 - Pest
 - Laravel Pint
+- GitHub Actions
 
 ## Features
 
-- User registration, login, logout and token-based authentication.
-- Trainer and learner roles with role-based middleware.
-- Course and lesson CRUD operations.
-- Resource ownership authorization using policies.
-- Request validation and structured JSON responses.
-- Course enrollment and enrolled course retrieval.
-- Lesson completion and progress tracking.
-- Course search, filtering and pagination.
-- Asynchronous enrollment confirmation emails.
-- Automated feature and regression tests.
+### Authentication and Security
 
-## Installation
+- User registration and authentication
+- Trainer and learner roles
+- Sanctum access tokens with a 60-minute expiration
+- Refresh token rotation with a seven-day expiration deadline
+- Token revocation upon logout
+- Role-based middleware and authorization policies
+- API rate limiting
 
-Clone the repository and navigate to the Laravel application:
+### Learning Management
+
+- Course and lesson CRUD operations
+- Course ownership authorization
+- Search, filtering and pagination
+- Course enrollment and lesson completion
+- Learning progress tracking
+- Asynchronous enrollment confirmation emails
+
+## Local Development Setup
+
+### Prerequisites
+
+- Git
+- Docker Desktop or Docker Engine with Docker Compose
+
+PHP, Composer, PostgreSQL and Mailpit do not need to be installed separately for Docker-based development.
+
+### Installation
+
+Clone the repository:
 
 ```bash
 git clone https://github.com/Ali-Khatib/LMS-API.git
 cd LMS-API/lms
 ```
 
-Install dependencies:
-
-```bash
-composer install
-```
-
-Create the environment file using PowerShell:
+Create the environment file:
 
 ```powershell
 Copy-Item .env.example .env
-php artisan key:generate
 ```
 
-## Database Setup
-
-Configure the following values in `.env`:
-
-```env
-DB_CONNECTION=sqlite
-QUEUE_CONNECTION=database
-MAIL_MAILER=log
-```
-
-Create the SQLite database if it does not already exist:
-
-```powershell
-if (!(Test-Path database/database.sqlite)) {
-    New-Item -ItemType File database/database.sqlite
-}
-```
-
-Run migrations and seed a new database:
+For Linux or macOS:
 
 ```bash
-php artisan migrate --seed
+cp .env.example .env
 ```
 
-The database seeder generates trainers, learners, courses, lessons, enrollments and lesson completions for development and demonstration purposes.
-
-## Running the Application
-
-Start the Laravel development server:
+Build the application image:
 
 ```bash
-php artisan serve
+docker compose build app
 ```
 
-API base URL:
-
-http://127.0.0.1:8000/api
-
-Start the queue worker in a separate terminal:
+Generate an application key:
 
 ```bash
-php artisan queue:work
+docker compose run --rm --no-deps app php artisan key:generate --show
 ```
 
-Enrollment confirmation emails are written to `storage/logs/laravel.log` when using the log mail driver.
+Copy the generated key into the `APP_KEY` variable in `.env`.
 
-## User Roles
-
-### Trainer
-
-- Create courses and lessons.
-- Update and delete owned courses and lessons.
-- Browse available courses.
-
-### Learner
-
-- Browse and search courses.
-- Enroll in courses.
-- Retrieve enrolled courses.
-- Complete lessons.
-- Track course progress.
-
-Users can register as either a trainer or a learner. The default registration role is learner.
-
-## Testing
-
-Run the complete automated test suite:
+Start the database and email services:
 
 ```bash
-php vendor/bin/pest
+docker compose up -d postgres mailpit
 ```
 
-The tests cover authentication, authorization, validation, course and lesson operations, enrollments, progress tracking, queued emails and database seeding.
-
-## Code Quality
-
-Format the PHP source code:
+Run database migrations:
 
 ```bash
-php vendor/bin/pint
+docker compose run --rm app php artisan migrate
 ```
 
-Verify formatting without modifying files:
+Optionally populate a new development database with sample data:
 
 ```bash
-php vendor/bin/pint --test
+docker compose run --rm app php artisan db:seed
 ```
+
+Start all services:
+
+```bash
+docker compose up -d
+```
+
+## Docker Services
+
+| Service | Responsibility | Address |
+|---|---|---|
+| App | Laravel REST API | localhost:8000 |
+| PostgreSQL | Application database | localhost:5432 |
+| Worker | Background queue processing | Internal |
+| Mailpit | Development email testing | localhost:8025 |
+
+PostgreSQL data is persisted using a Docker named volume.
 
 ## API Documentation
 
-- [API Reference](lms/docs/API.md)
-- Postman collections are available in `lms/docs/`.
+Interactive Swagger documentation:
 
-Protected endpoints require a valid Sanctum Bearer token.
+http://localhost:8000/api/documentation
 
-## Frontend
+Additional API documentation and Postman collections are available in `lms/docs/`.
 
-The React and TypeScript frontend is maintained in a separate repository:
+## Rate Limiting
 
-[LMS Interface](https://github.com/Ali-Khatib/LMS-Interface)
+- Login: 5 requests per minute per IP address.
+- Registration: 5 requests per minute per IP address.
+- Refresh: 10 requests per minute per IP address.
+- Protected endpoints: 60 requests per minute per authenticated user, shared across protected routes.
+
+Exceeding a limit returns HTTP 429 Too Many Requests.
+
+## Background Jobs
+
+Successful new enrollments dispatch an email confirmation job.
+
+The Docker worker processes jobs asynchronously. Failed jobs can be attempted up to three times, with a 10-second backoff between attempts.
+
+Development emails are captured by Mailpit.
+
+Inspect failed jobs:
+
+```bash
+docker compose exec app php artisan queue:failed
+```
+
+## Automated Testing
+
+Run the Pest test suite inside Docker:
+
+```bash
+docker compose exec app php vendor/bin/pest
+```
+
+Tests use an isolated in-memory SQLite database rather than the PostgreSQL development database.
+
+Check code formatting:
+
+```bash
+docker compose exec app php vendor/bin/pint --test
+```
+
+GitHub Actions automatically runs Pest tests on pull requests targeting main and pushes to main.
+
+## Useful Commands
+
+Check running containers:
+
+```bash
+docker compose ps
+```
+
+View application logs:
+
+```bash
+docker compose logs -f app
+```
+
+View worker logs:
+
+```bash
+docker compose logs -f worker
+```
+
+Rebuild after changing application code or dependencies:
+
+```bash
+docker compose up -d --build
+```
+
+Stop containers while preserving database data:
+
+```bash
+docker compose down
+```
+
+## Development Configuration
+
+The provided Docker configuration is intended for local development. Production deployments require appropriate server infrastructure, HTTPS, secure credentials and disabled application debug mode.
+
+Never commit the actual `.env` file.
